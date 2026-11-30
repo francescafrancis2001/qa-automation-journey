@@ -5,10 +5,15 @@ import path from 'path';
 
 const env = process.env.TEST_ENV || 'dev';
 const envFile = path.resolve(__dirname, `.env.${env}`);
-if (!fs.existsSync(envFile)) {
+
+if (fs.existsSync(envFile)) {
+  dotenv.config({ path: envFile });
+} else if (!process.env.CI) {
+  // Locally a missing env file is a mistake. In CI the values come from the workflow.
   throw new Error(`Environment file not found: .env.${env}`);
 }
-dotenv.config({ path: envFile });
+
+
 
 // Files that the browser projects must NOT run
 const browserIgnore = ['**/*.setup.ts', '**/*.loggedin.spec.ts', '**/api/**'];
