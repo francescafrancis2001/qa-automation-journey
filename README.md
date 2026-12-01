@@ -1,8 +1,6 @@
 # QA Automation Journey
 
-[![Playwright Tests](https://github.com/francescafrancis2001/qa-automation-journey/actions/workflows/playwright.yml/badge svg)]
-    (https://github.com/francescafrancis2001/qa-automation-journey/actions/workflows/playwright.yml)
-
+[![Playwright Tests](https://github.com/francescafrancis2001/qa-automation-journey/actions/workflows/playwright.yml/badge.svg)](https://github.com/francescafrancis2001/qa-automation-journey/actions/workflows/playwright.yml)
 
 Playwright (TypeScript) UI and API tests with Page Object Model, data-driven tests and CI on GitHub Actions.
 
