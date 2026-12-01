@@ -14,7 +14,9 @@ jobs:
 
     env:
       TEST_ENV: dev
-      BASE_URL: https://www.saucedemo.com
+      BASE_URL: ${{ vars.BASE_URL }}
+      APP_USER: ${{ vars.APP_USER }}
+      APP_PASSWORD: ${{ secrets.APP_PASSWORD }}
 
     steps:
       - name: Get the code
