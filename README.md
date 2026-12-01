@@ -4,7 +4,6 @@
 
 Playwright (TypeScript) UI and API tests with Page Object Model, data-driven tests and CI on GitHub Actions.
 
-
 ## Configuration
 
 The tests read these environment variables. Locally they come from `.env.dev` (not committed). In GitHub Actions they come from the repository settings.
@@ -17,6 +16,8 @@ The tests read these environment variables. Locally they come from `.env.dev` (n
 
 ## Running the tests
 
-    npm ci
-    npx playwright install chromium
-    npx playwright test --project=chromium --project=api
+```powershell
+npm ci
+npx playwright install chromium
+npx playwright test --project=chromium --project=api
+```
