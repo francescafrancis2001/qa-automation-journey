@@ -21,3 +21,12 @@ npm ci
 npx playwright install chromium
 npx playwright test --project=chromium --project=api
 ```
+
+## Continuous integration
+
+On every push and pull request to `main` (and on weekdays at 06:00 UTC), GitHub Actions runs:
+
+- the **API suite** in its own job;
+- the **UI suite** on **Chromium, Firefox and WebKit** in parallel (the UI jobs start only if the API job passes).
+
+HTML reports are saved as artifacts of each run.
