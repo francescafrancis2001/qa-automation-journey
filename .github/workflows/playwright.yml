@@ -6,7 +6,7 @@ on:
   pull_request:
     branches: [main]
   schedule:
-    - cron: '0 6 * * 1-5'   # The cron expression has 5 fields: minute hour day-of-month month day-of-week.:  0 6 * * 1-5	   :  06:00 UTC, Monday to Friday   ---   30 2 * * *	:   02:30 UTC, every day  --- 0 */4 * * *  : 	Every 4 hours
+    - cron: '17 6 * * 1-5'   # The cron expression has 5 fields: minute hour day-of-month month day-of-week.:  0 6 * * 1-5	   :  06:00 UTC, Monday to Friday   ---   30 2 * * *	:   02:30 UTC, every day  --- 0 */4 * * *  : 	Every 4 hours
   workflow_dispatch:        # adds a "Run workflow" button in GitHub
 
 jobs:
