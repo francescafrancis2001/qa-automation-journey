@@ -6,7 +6,7 @@ on:
   pull_request:
     branches: [main]
   schedule:
-    - cron: '17 6 * * 1-5'   # The cron expression has 5 fields: minute hour day-of-month month day-of-week.:  0 6 * * 1-5	   :  06:00 UTC, Monday to Friday   ---   30 2 * * *	:   02:30 UTC, every day  --- 0 */4 * * *  : 	Every 4 hours
+    - cron: '17 6 * * 1-5'    # 06:17 UTC, Monday to Friday
   workflow_dispatch:        # adds a "Run workflow" button in GitHub
 
 jobs:
@@ -77,29 +77,23 @@ jobs:
           path: playwright-report/
           retention-days: 14
 
-          
-
-    selenium:
-          runs-on: ubuntu-latest
-          timeout-minutes: 15
-          needs: api
-          environment: dev
-          env:
-            TEST_ENV: dev
-            BASE_URL: ${{ vars.BASE_URL }}
-            APP_USER: ${{ vars.APP_USER }}
-            APP_PASSWORD: ${{ secrets.APP_PASSWORD }}
-            HEADLESS: 'true'
-          steps:
-            - uses: actions/checkout@v5
-            - uses: actions/setup-node@v5
-              with:
-                node-version: 22
-                cache: npm
-            - run: npm ci
-            - name: Run the Selenium script
-              run: npm run selenium:login
-              
-                
-
-
+  selenium:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    needs: api
+    environment: dev
+    env:
+      TEST_ENV: dev
+      BASE_URL: ${{ vars.BASE_URL }}
+      APP_USER: ${{ vars.APP_USER }}
+      APP_PASSWORD: ${{ secrets.APP_PASSWORD }}
+      HEADLESS: 'true'
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Run the Selenium script
+        run: npm run selenium:login
