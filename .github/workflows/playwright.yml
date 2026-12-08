@@ -76,28 +76,30 @@ jobs:
           name: report-${{ matrix.browser }}
           path: playwright-report/
           retention-days: 14
+
           
-jobs:
-  selenium:
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    needs: api
-    environment: dev
-    env:
-      TEST_ENV: dev
-      BASE_URL: ${{ vars.BASE_URL }}
-      APP_USER: ${{ vars.APP_USER }}
-      APP_PASSWORD: ${{ secrets.APP_PASSWORD }}
-      HEADLESS: 'true'
-    steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-node@v5
-        with:
-          node-version: 22
-          cache: npm
-      - run: npm ci
-      - name: Run the Selenium script
-        run: npm run selenium:login
-          
+
+    selenium:
+          runs-on: ubuntu-latest
+          timeout-minutes: 15
+          needs: api
+          environment: dev
+          env:
+            TEST_ENV: dev
+            BASE_URL: ${{ vars.BASE_URL }}
+            APP_USER: ${{ vars.APP_USER }}
+            APP_PASSWORD: ${{ secrets.APP_PASSWORD }}
+            HEADLESS: 'true'
+          steps:
+            - uses: actions/checkout@v5
+            - uses: actions/setup-node@v5
+              with:
+                node-version: 22
+                cache: npm
+            - run: npm ci
+            - name: Run the Selenium script
+              run: npm run selenium:login
+              
+                
 
 
