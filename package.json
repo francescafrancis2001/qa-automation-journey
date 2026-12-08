@@ -16,7 +16,8 @@
     "axios:demo": "node scripts/axios-demo.mjs",
     "axios:auth": "node scripts/axios-auth.mjs",
     "test:loggedin": "playwright test --project=logged-in",
-    "api:booking": "playwright test tests/api/booking --project=api"
+    "api:booking": "playwright test tests/api/booking --project=api",
+    "selenium:login": "node selenium/saucedemo-login.mjs"
   },
   "keywords": [],
   "author": "",
@@ -28,6 +29,7 @@
     "allure-playwright": "^3.14.0",
     "axios": "^1.21.1",
     "dotenv": "^18.0.9",
+    "selenium-webdriver": "^4.51.0",
     "tsx": "^4.23.15",
     "typescript": "^7.0.2"
   }
