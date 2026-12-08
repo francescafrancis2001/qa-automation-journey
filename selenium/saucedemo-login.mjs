@@ -50,7 +50,7 @@ try {
     await driver.wait(until.urlContains('inventory'), 10000);
 
     const items = await driver.findElements(By.css('.inventory_item'));
-    assert.equal(items.length, 6);
+    assert.equal(items.length, 7);
     console.log(`Logged in. Products on the page: ${items.length}`);
 
     await driver.findElement(By.css('[data-test="add-to-cart-sauce-labs-backpack"]')).click();
