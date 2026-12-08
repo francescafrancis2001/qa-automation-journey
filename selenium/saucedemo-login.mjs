@@ -28,7 +28,7 @@ const driver = await new Builder()
 
 try {
 
-    await driver.get(baseUrl);
+
 
     // await driver.manage().setTimeouts({ implicit: 5000 });
 
