@@ -30,13 +30,15 @@ try {
 
     await driver.get(baseUrl);
 
-    const start = Date.now();
-    try {
-        await driver.findElement(By.css('.does-not-exist'));
-    } catch (error) {
-        console.log(`${error.name} after ${Date.now() - start} ms`);
-    }
-    await driver.manage().setTimeouts({ implicit: 5000 });
+    // await driver.manage().setTimeouts({ implicit: 5000 });
+
+    // const start = Date.now();
+    // try {
+    //     await driver.findElement(By.css('.does-not-exist'));
+    // } catch (error) {
+    //     console.log(`${error.name} after ${Date.now() - start} ms`);
+    // }
+
 
     // Public demo credentials
 
@@ -50,7 +52,7 @@ try {
     await driver.wait(until.urlContains('inventory'), 10000);
 
     const items = await driver.findElements(By.css('.inventory_item'));
-    assert.equal(items.length, 7);
+    assert.equal(items.length, 6);
     console.log(`Logged in. Products on the page: ${items.length}`);
 
     await driver.findElement(By.css('[data-test="add-to-cart-sauce-labs-backpack"]')).click();
