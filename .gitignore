@@ -10,6 +10,7 @@ downloads
 screenshots
 .env
 .env.*
+!.env.example
 allure-results/
 allure-report/
 reports/
