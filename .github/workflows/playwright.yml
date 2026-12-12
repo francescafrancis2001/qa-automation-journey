@@ -6,8 +6,8 @@ on:
   pull_request:
     branches: [main]
   schedule:
-    - cron: '17 6 * * 1-5'    # 06:17 UTC, Monday to Friday
-  workflow_dispatch:        # adds a "Run workflow" button in GitHub
+    - cron: '17 6 * * 1-5'   # 06:17 UTC, Monday to Friday
+  workflow_dispatch:
 
 jobs:
   api:
@@ -28,15 +28,13 @@ jobs:
       - run: npm ci
       - name: Run API tests
         run: npx playwright test --project=api
-      - name: Save the report
+      - name: Save the blob report
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v6
         with:
-          name: report-api
-          path: playwright-report/
-          retention-days: 14
-
-          
+          name: blob-report-api
+          path: blob-report/
+          retention-days: 1
 
   ui:
     runs-on: ubuntu-latest
@@ -57,7 +55,7 @@ jobs:
       TEST_ENV: dev
       BASE_URL: ${{ vars.BASE_URL }}
       APP_USER: ${{ vars.APP_USER }}
-      APP_PASSWORD: ${{ secrets.APP_PASSWORD }}  
+      APP_PASSWORD: ${{ secrets.APP_PASSWORD }}
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
@@ -69,13 +67,13 @@ jobs:
         run: npx playwright install --with-deps ${{ matrix.browser }}
       - name: Run UI tests on ${{ matrix.browser }}
         run: npx playwright test ${{ matrix.projects }}
-      - name: Save the report
+      - name: Save the blob report
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v6
         with:
-          name: report-${{ matrix.browser }}
-          path: playwright-report/
-          retention-days: 14
+          name: blob-report-${{ matrix.browser }}
+          path: blob-report/
+          retention-days: 1
 
   selenium:
     runs-on: ubuntu-latest
@@ -97,3 +95,34 @@ jobs:
       - run: npm ci
       - name: Run the Selenium script
         run: npm run selenium:login
+
+  report:
+    if: ${{ !cancelled() }}
+    needs: [api, ui]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Download all blob reports
+        uses: actions/download-artifact@v7
+        with:
+          path: all-blob-reports
+          pattern: blob-report-*
+      - name: Merge them into one HTML report
+        run: |
+          mkdir merged
+          find all-blob-reports -name '*.zip' | while read -r file; do
+            cp "$file" "merged/$(echo "$file" | tr '/' '_')"
+          done
+          npx playwright merge-reports --reporter html ./merged
+      - name: Save the combined report
+        uses: actions/upload-artifact@v6
+        with:
+          name: playwright-report
+          path: playwright-report/
+          retention-days: 14
