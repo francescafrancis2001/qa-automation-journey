@@ -80,7 +80,10 @@ On every push and pull request to `main`, and every weekday at about 06:17 UTC, 
 - the **UI suite** on **Chromium, Firefox and WebKit** in parallel;
 - a small **Selenium (WebDriver)** script, for comparison.
 
-The UI and Selenium jobs start only if the API job passes. HTML reports are saved as artifacts of each run.
+Each run produces **one combined HTML report** (artifact `playwright-report`) covering the API and all browsers.
+
+![Combined Playwright HTML report](docs/images/report.png)
+
 
 ## What I learned / next steps
 
